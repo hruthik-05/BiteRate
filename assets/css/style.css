@@ -1,0 +1,832 @@
+/*
+|--------------------------------------------------------------------------
+| CSS Variables - Modern Food Palette (Refined for Dynamics & Layout)
+|--------------------------------------------------------------------------
+*/
+:root {
+    --color-primary: #e85d2a; /* Epicurious orange */
+    --color-secondary: #b84a22; /* deeper orange */
+    --color-background: #fff8f0; /* warm ivory */
+    --color-text: #0b1220;
+    --color-light-text: #152238;
+    --color-card-bg: rgba(255, 255, 255, 0.86);
+    --color-rating-star: #e85d2a;
+    --color-shadow-light: rgba(0, 0, 0, 0.12);
+    --color-shadow-primary: rgba(232, 93, 42, 0.32);
+
+    /* NEW Glass/Transparency Variables */
+    --color-header-bg: rgba(255, 255, 255, 0.92);
+    --color-glass-shadow: rgba(0, 0, 0, 0.12);
+    --transition-speed-fast: 0.2s;
+    --transition-speed-smooth: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glow-cyan: 0 12px 36px rgba(232, 93, 42, 0.3), 0 0 0 1px rgba(184, 74, 34, 0.25);
+
+    /* EWG Food Scores Palette (A→F mapped from numeric bands) */
+    --ewg-a: #2e7d32;     /* 80–100 best (green) */
+    --ewg-b: #7cb342;     /* 70s (yellow-green) */
+    --ewg-c: #f9a825;     /* 50–60s (amber) */
+    --ewg-d: #fb8c00;     /* 20–40s (orange) */
+    --ewg-f: #e53935;     /* 0–10 (red) */
+    --ewg-on-dark: #0b1220;
+    --ewg-on-light: #ffffff;
+}
+
+/* Global Reset & Body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    /* Light background by default */
+    background: linear-gradient(135deg, #fff8f0 0%, #fff4e8 100%);
+    min-height: 100vh;
+}
+
+/* Editorial headings */
+h1, h2, h3, .section-title {
+    font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: #111111;
+}
+h1 { font-size: clamp(2.25rem, 2.5vw + 1.5rem, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 1.2vw + 1rem, 2.2rem); }
+h3 { font-size: clamp(1.2rem, 0.8vw + 0.9rem, 1.5rem); }
+
+/* Editorial links */
+a { color: #111111; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--color-primary); }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --------------------------------------------------------------------------
+| Header & Navigation - Enhanced Transparency and Hover
+|--------------------------------------------------------------------------*/
+header {
+    background: var(--color-header-bg);
+    backdrop-filter: blur(15px) saturate(150%);
+    padding: 1rem 0;
+    box-shadow: 0 4px 30px var(--color-glass-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background-color var(--transition-speed-fast) ease;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: transform var(--transition-speed-fast) ease-out, color 0.3s ease;
+}
+
+.logo:hover {
+    color: var(--color-secondary);
+    transform: scale(1.05) rotate(-1deg);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-light-text);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all var(--transition-speed-smooth);
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+    background: rgba(232, 93, 42, 0.08);
+    transform: translateY(-2px);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    transition: width 0.3s ease-out, left 0.3s ease-out;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* --------------------------------------------------------------------------
+| Buttons - More Dynamic and Defined
+|--------------------------------------------------------------------------*/
+.btn {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    transition: all var(--transition-speed-smooth);
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #d88c71, #e26638 60%, #e2a48d);
+    margin-top: 10px;
+    color: white;
+    box-shadow: var(--glow-cyan);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 45px rgba(228, 125, 88, 0.45), 0 0 0 1px rgba(184, 74, 34, 0.35);
+    background: white;
+    color: linear-gradient(135deg, #e85d2a, #ff7a4b);;
+
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--color-primary);
+    color: #0b1220;
+    box-shadow: var(--glow-cyan);
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+| Pages & Hero
+|--------------------------------------------------------------------------*/
+.page {
+    display: none;
+    min-height: calc(100vh - 80px);
+    padding: 2rem 0;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    text-align: center;
+    padding: 5rem 0 7rem;
+    color: var(--color-text);
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+    text-shadow: 0 0 18px rgba(19, 198, 255, 0.35);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.85;
+}
+
+.search-container {
+    max-width: 650px;
+    margin: 0 auto 3rem;
+    position: relative;
+    /* Added subtle elevation for the entire container */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    border-radius: 50px;
+    background: var(--color-card-bg); /* Enclose input and button in one box */
+    backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid var(--glass-border);
+}
+
+/* IMPROVED SEARCH INPUT STYLING */
+.search-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    padding-right: 80px; /* Make space for the button */
+    font-size: 1.1rem;
+    border: none; /* Removed redundant border */
+    border-radius: 50px;
+    box-shadow: none; /* Shadow handled by container */
+    outline: none;
+    transition: all 0.3s ease;
+    background: transparent; /* Input background is now handled by container */
+    color: var(--color-text);
+}
+
+.search-input:focus {
+    /* Focus styling is on the button/container shadow */
+    border-color: transparent;
+}
+
+.search-btn {
+    position: absolute;
+    right: 5px; /* Tighter against the edge */
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #b84a22, #e85d2a);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.3rem; /* Adjusted size to fit well */
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2; /* Ensure button is above input */
+}
+
+.search-btn:hover {
+    background: #ff7a4b;
+    transform: translateY(-50%) scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+| Cards - Dynamic Hover Effect
+|--------------------------------------------------------------------------*/
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: var(--color-card-bg);
+    border-radius: 18px;
+    padding: 1.8rem;
+    box-shadow: 0 10px 30px var(--color-shadow-light);
+    transition: all var(--transition-speed-smooth);
+    border: 1px solid var(--glass-border);
+    cursor: pointer; /* Indicate it's clickable */
+    backdrop-filter: blur(10px) saturate(140%);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 50px rgba(232, 93, 42, 0.32), 0 0 0 1px var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.card h3 {
+    color: var(--color-light-text);
+    margin-bottom: 1rem;
+    transition: color var(--transition-speed-fast) ease;
+}
+
+.card:hover h3 {
+    color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------------------
+| Forms & Stars
+|--------------------------------------------------------------------------*/
+.form-container {
+    max-width: 500px;
+    margin: 2rem auto;
+    background: var(--color-card-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--color-shadow-light);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--color-light-text);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text);
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(19, 198, 255, 0.2); /* Stronger focus ring */
+}
+
+.stars {
+    display: flex;
+    gap: 0.2rem;
+    margin: 0.5rem 0;
+}
+
+.star {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: all var(--transition-speed-fast) ease;
+}
+
+.star.active, .star:hover {
+    color: var(--color-rating-star);
+    text-shadow: 0 0 8px rgba(19, 198, 255, 0.6);
+}
+
+.star:hover {
+    transform: scale(1.2) rotate(2deg);
+}
+
+/* --------------------------------------------------------------------------
+| Dashboard & Menu Items - Now using Card/Box Layout
+|--------------------------------------------------------------------------*/
+.dashboard-nav {
+    background: var(--color-card-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px var(--color-shadow-light);
+    border: 1px solid var(--glass-border);
+}
+
+.dashboard-nav button {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    color: var(--color-light-text);
+}
+
+.dashboard-nav button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.dashboard-nav button.active {
+    background: var(--color-primary);
+    color: #0b1220;
+    box-shadow: var(--glow-cyan);
+}
+
+/* MENU ITEM - TRANSFORMED TO A BOX/CARD LAYOUT */
+.menu-item {
+    background: var(--color-card-bg);
+    padding: 1.5rem; /* Increased padding */
+    border-radius: 12px;
+    margin-bottom: 1.5rem; /* Increased spacing */
+    display: flex;
+    flex-direction: column; /* Stack info and actions vertically */
+    align-items: flex-start;
+    box-shadow: 0 2px 12px var(--color-shadow-light);
+    transition: all var(--transition-speed-fast) ease-out;
+    border-left: 5px solid transparent;
+}
+
+.menu-item:hover {
+    transform: translateY(-3px); /* Subtle lift instead of slide */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid var(--color-secondary);
+}
+
+.menu-item-info {
+    width: 100%;
+    margin-bottom: 1rem; /* Space before actions */
+}
+
+.menu-item-info h4 {
+    color: var(--color-text);
+    margin-bottom: 0.3rem;
+    font-size: 1.2rem; /* Slightly larger title */
+}
+
+.menu-item-actions {
+    display: flex;
+    gap: 0.7rem;
+    width: 100%;
+    justify-content: flex-end; /* Push buttons to the right */
+}
+
+.btn-small {
+    padding: 0.5rem 1rem; /* Adjusted for better small button look */
+    font-size: 0.9rem;
+    border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+| Restaurant Page Specific Styles
+|--------------------------------------------------------------------------*/
+.restaurant-header {
+    background: var(--color-card-bg);
+    padding: 2.5rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 5px 20px var(--color-shadow-light);
+    border: 1px solid var(--glass-border);
+}
+
+.restaurant-header h1 {
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+    text-shadow: 0 0 14px rgba(19, 198, 255, 0.35);
+}
+
+.dish-card {
+    background: var(--color-card-bg);
+    padding: 1.8rem; /* Consistent padding */
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px var(--color-shadow-light);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-speed-smooth);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.dish-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px var(--color-shadow-primary);
+}
+
+.dish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.dish-header h3 {
+    color: var(--color-light-text);
+}
+
+.dish-price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+/* Spacing between dishes availability text and action button */
+.dish-count-text { 
+  margin-top: 0.25rem; 
+  margin-bottom: 0.5rem; 
+  color: var(--color-light-text);
+}
+.card .card-btn { 
+  margin-top: 1rem; 
+}
+
+/* Add space below ratings block on cards */
+.card .rating-summary {
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+| Responsive Adjustments
+|--------------------------------------------------------------------------*/
+@media (max-width: 768px) {
+    header {
+        backdrop-filter: blur(8px) saturate(120%);
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    /* Adjust search container for mobile */
+    .search-container {
+        box-shadow: none; /* Reduce heavy shadow on small screens */
+    }
+
+    .search-input {
+        padding: 0.8rem 1.2rem;
+        padding-right: 70px;
+    }
+    
+    .search-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Menu item maintains its column flex structure (as desired) */
+    .menu-item {
+        padding: 1rem;
+    }
+
+    .menu-item-info h4 {
+        font-size: 1.1rem;
+    }
+
+    .menu-item-actions {
+        justify-content: space-between; /* Spread buttons out more on mobile */
+        gap: 0.5rem;
+    }
+
+    .btn-small {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+| Landing Page Styles
+|--------------------------------------------------------------------------*/
+.landing-hero {
+  position: relative;
+  padding: 6rem 0 8rem;
+  background: radial-gradient(800px 400px at 20% -10%, rgba(232,93,42,0.45), transparent 60%),
+              radial-gradient(900px 500px at 120% 0%, rgba(184,74,34,0.35), transparent 60%),
+              linear-gradient(180deg, rgba(10,15,29,0) 0%, rgba(10,15,29,0.6) 100%);
+  overflow: hidden;
+}
+
+.landing-hero .particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#particlesCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  perspective: 800px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.hero-title.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-3d {
+  display: inline-block;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #b84a22, #e85d2a, #ff7a4b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow:
+    0 1px 0 rgba(184,74,34,0.65),
+    0 2px 0 rgba(184,74,34,0.55),
+    0 3px 0 rgba(184,74,34,0.45),
+    0 10px 30px rgba(232,93,42,0.26);
+}
+
+.hero-tag {
+  color: var(--color-light-text);
+  max-width: 780px;
+  margin: 0.5rem auto 2rem;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.glow-btn {
+  box-shadow: var(--glow-cyan);
+}
+
+.floating-shapes .shape {
+  position: absolute;
+  width: 120px; height: 120px;
+  border-radius: 24px;
+  filter: blur(6px);
+  opacity: 0.35;
+  transform-style: preserve-3d;
+  animation: floaty-3d 12s ease-in-out infinite;
+}
+.floating-shapes .s1 { top: 12%; left: 10%; background: #e85d2a; }
+.floating-shapes .s2 { bottom: 18%; right: 8%; background: #ff7a4b; }
+.floating-shapes .s3 { top: 30%; right: 22%; background: #b84a22; }
+
+@keyframes floaty-3d {
+  0%   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+  25%  { transform: translate3d(6px, -4px, 12px) rotateX(6deg) rotateY(-6deg); }
+  50%  { transform: translate3d(0, 4px, -8px) rotateX(-4deg) rotateY(4deg); }
+  75%  { transform: translate3d(-6px, -2px, 10px) rotateX(5deg) rotateY(5deg); }
+  100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+}
+
+.section-title {
+  text-align: center;
+  color: var(--color-light-text);
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.feature-card {
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+}
+.feature-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+.feature-card .feature-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+.feature-card p {
+  color: var(--color-light-text);
+}
+
+.about {
+  padding: 4rem 0;
+}
+.about .about-inner {
+  max-width: 900px;
+}
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity 500ms ease, transform 500ms ease; }
+.reveal.reveal-in { opacity: 1; transform: translateY(0); }
+
+.landing-footer {
+  margin-top: 3rem;
+  padding: 2rem 0;
+  background: linear-gradient(180deg, rgba(30,60,114,0.3), rgba(42,82,152,0.15) 40%, transparent 100%);
+  border-top: 1px solid var(--glass-border);
+}
+.landing-footer .footer-inner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.landing-footer .socials { display: flex; gap: 0.75rem; }
+.landing-footer .social {
+  width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10px; color: var(--color-text); text-decoration: none;
+  background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
+  transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease, color 250ms ease;
+}
+.landing-footer .social:hover {
+  background: #ff7a4b; color: #0b1220; box-shadow: var(--glow-cyan); transform: translateY(-3px);
+}
+.landing-footer .copy { color: var(--color-light-text); opacity: 0.9; }
+
+/* --------------------------------------------------------------------------
+| EWG Food Scores System (Numeric bands 0–100)
+|--------------------------------------------------------------------------*/
+/* Band variable resolver using classes to set --score-color */
+.score-100, .score-90, .score-95, .score-85, .score-80 { --score-color: var(--ewg-a); }
+.score-79, .score-78, .score-77, .score-76, .score-75, .score-74, .score-73, .score-72, .score-71, .score-70 { --score-color: var(--ewg-b); }
+.score-69, .score-68, .score-67, .score-66, .score-65, .score-64, .score-63, .score-62, .score-61, .score-60,
+.score-59, .score-58, .score-57, .score-56, .score-55, .score-54, .score-53, .score-52, .score-51, .score-50 { --score-color: var(--ewg-c); }
+.score-49, .score-48, .score-47, .score-46, .score-45, .score-44, .score-43, .score-42, .score-41, .score-40,
+.score-39, .score-38, .score-37, .score-36, .score-35, .score-34, .score-33, .score-32, .score-31, .score-30,
+.score-29, .score-28, .score-27, .score-26, .score-25, .score-24, .score-23, .score-22, .score-21, .score-20 { --score-color: var(--ewg-d); }
+.score-19, .score-18, .score-17, .score-16, .score-15, .score-14, .score-13, .score-12, .score-11, .score-10,
+.score-9, .score-8, .score-7, .score-6, .score-5, .score-4, .score-3, .score-2, .score-1, .score-0 { --score-color: var(--ewg-f); }
+
+/* Score badge (solid pill) */
+.score-badge {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  min-width: 40px; height: 28px; padding: 0 10px;
+  border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+  background: var(--score-color, var(--ewg-c));
+  color: var(--ewg-on-light);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Score chip (outlined) */
+.score-chip {
+  display: inline-flex; gap: 6px; align-items: center;
+  padding: 6px 10px; border-radius: 999px; font-weight: 600;
+  border: 2px solid var(--score-color, var(--ewg-c));
+  color: var(--score-color, var(--ewg-c));
+  background: rgba(255,255,255,0.65);
+}
+
+/* Score bar: set --score-pct: 0%..100% on the element */
+.score-bar { position: relative; height: 10px; border-radius: 999px; background: rgba(0,0,0,0.08); overflow: hidden; }
+.score-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--score-pct, 0%); background: var(--score-color, var(--ewg-c)); box-shadow: inset 0 -1px 0 rgba(0,0,0,0.1); }
+
+/* Card/Dish accent when score is present */
+.has-score { position: relative; }
+.has-score::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: var(--score-color, var(--ewg-c));
+  border-top-left-radius: inherit; border-top-right-radius: inherit;
+}
+
+/* Optional subtle ring on hover using score color */
+.has-score:hover { box-shadow: 0 12px 28px rgba(0,0,0,0.15), 0 0 0 1px var(--score-color, var(--ewg-c)); }
+
+/* Light theme overrides */
+body.theme-light {
+  --color-text: #0b1220;
+  --color-light-text: #152238;
+  --color-card-bg: rgba(255,255,255,0.88);
+  --color-header-bg: rgba(255,255,255,0.95);
+  --glass-border: rgba(0,0,0,0.08);
+  background: linear-gradient(135deg, #fff8f0 0%, #fff4e8 100%);
+}
+body.theme-light .card h3,
+body.theme-light .form-group label,
+body.theme-light .dish-header h3 {
+  color: #152238;
+}
+body.theme-light .btn-secondary:hover {
+  color: #0b1220;
+}
+
+/* Inverted theme: swap orange accents with white and vice versa */
+body.theme-invert {
+  --color-primary: #b38181;
+  --color-secondary: #ffffff;
+  --color-text: #ffffff;
+  --color-light-text: #ffffff;
+  --color-card-bg: rgba(97, 77, 70, 0.95);
+  --color-header-bg: rgba(151, 110, 95, 0.95);
+  --glass-border: rgba(255,255,255,0.25);
+  background: linear-gradient(135deg, #ddb0a0 0%, #678994 100%);
+}
+/* Buttons inversion */
+body.theme-invert .btn-primary {
+  background: #ffffff;
+  color: #e85d2a;
+  box-shadow: 0 12px 36px rgba(255,255,255,0.25), 0 0 0 1px rgba(255,255,255,0.6);
+}
+body.theme-invert .btn-primary:hover {
+  background: #ffffff;
+  color: #ebe0dc;
+}
+body.theme-invert .btn-secondary {
+  background: #e85d2a;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+body.theme-invert .btn-secondary:hover { opacity: 0.9; }
+
+/* Cards and footer/socials tweak for readability */
+body.theme-invert .card { border-color: rgba(255,255,255,0.35); }
+body.theme-invert .landing-footer .social:hover { background: #ffffff; color: #e85d2a; }
+@media (max-width: 768px) {
+  .hero-ctas { flex-direction: column; }
+}
